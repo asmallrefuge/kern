@@ -1,0 +1,55 @@
+name: Configure Kern issue labels
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/triage/labels.json
+      - .github/workflows/labels.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  configure:
+    if: github.repository == 'asmallrefuge/kern' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/triage
+      - name: Configure reporting labels and retire unused defaults
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import quote
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+
+          def get(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"]))
+
+          existing = {item["name"]: item for item in get("labels?per_page=100")}
+          for item in json.loads(Path(".github/triage/labels.json").read_text()):
+              name = item["name"]
+              old = existing.get(name)
+              if old and old["color"].lower() == item["color"].lower() and old["description"] == item["description"]:
+                  continue
+              subprocess.run(["gh", "label", "create", name, "--repo", repo, "--force",
+                              "--color", item["color"], "--description", item["description"]], check=True)
+
+          # The issues endpoint also includes pull requests. Keep labels in use.
+          for name in ("good first issue", "help wanted", "invalid", "wontfix"):
+              if name in existing and not get(f"issues?state=all&per_page=1&labels={quote(name)}"):
+                  subprocess.run(["gh", "label", "delete", name, "--repo", repo, "--yes"], check=True)
+          PY

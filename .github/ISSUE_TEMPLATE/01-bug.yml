@@ -1,0 +1,96 @@
+name: Report a bug
+description: Tell us what went wrong in Kern.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [search existing issues](https://github.com/asmallrefuge/kern/issues?q=is%3Aissue) first.
+        **Reports are public.** Leave out personal details, book files, private links and unedited logs.
+        For security concerns or sensitive reports, [contact us privately](https://github.com/asmallrefuge/kern/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in Kern?
+      options:
+        - Library and search
+        - Reading and annotations
+        - Audiobooks
+        - Read aloud and voices
+        - PDF
+        - Comics
+        - Device sync
+        - Backup and restore
+        - Book sources
+        - Connected services
+        - Accessibility
+        - Settings and appearance
+        - Importing books
+        - Performance and battery
+        - Other or unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - My saved data appears lost or damaged
+        - Kern will not start
+        - I cannot finish a task and have no workaround
+        - I can work around the problem
+        - A minor inconvenience or visual issue
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Describe what you saw or heard.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do just before this happened? If it happened once, tell us what you remember.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Describe what you wanted to happen.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - Once
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kern version
+      description: Include the build number if available.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      description: For example, Pixel 8 with Android 15.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional details
+      description: If relevant, include the book format and source, such as an EPUB from local storage. Crop private details out of any screenshots.

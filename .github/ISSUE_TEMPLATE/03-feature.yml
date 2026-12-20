@@ -1,0 +1,51 @@
+name: Suggest a feature
+description: Describe something you would like to do in Kern.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [search existing issues](https://github.com/asmallrefuge/kern/issues?q=is%3Aissue) first.
+        **Reports are public.** Leave out personal details, book files, private links and unedited logs.
+        For security concerns or sensitive reports, [contact us privately](https://github.com/asmallrefuge/kern/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in Kern?
+      options:
+        - Library and search
+        - Reading and annotations
+        - Audiobooks
+        - Read aloud and voices
+        - PDF
+        - Comics
+        - Device sync
+        - Backup and restore
+        - Book sources
+        - Connected services
+        - Accessibility
+        - Settings and appearance
+        - Importing books
+        - Performance and battery
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+      description: Describe how you would use this feature.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: What would this make easier?
+      description: Tell us where you run into difficulty today.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+      description: How do you handle this now?

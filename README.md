@@ -26,7 +26,9 @@ and would like to support my work beyond the cost of the app, you can
 
 - [Privacy policy](https://refugeworks.com/kern/privacy/)
 - [Development updates](https://refugeworks.com/updates/)
-- [Report a problem or suggest a feature](https://github.com/asmallrefuge/kern/issues)
+- [Search existing issues](https://github.com/asmallrefuge/kern/issues?q=is%3Aissue)
+- [Report a problem, suggest a feature or ask a question](https://github.com/asmallrefuge/kern/issues/new/choose)
+- [Report a security or privacy concern privately](SECURITY.md)
 - [Contact](mailto:kern@refugeworks.com)
 
 This repository is for public information and support. The application source

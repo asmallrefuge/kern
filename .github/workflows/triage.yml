@@ -1,0 +1,69 @@
+name: Triage Kern reports
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  workflow_dispatch: {}  # Send a test email without creating an issue.
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    if: >-
+      github.event.action != 'labeled' &&
+      github.event.issue.state == 'open' &&
+      !github.event.issue.pull_request &&
+      (github.event.action == 'opened' || github.event.action == 'reopened' ||
+       (github.event.sender.id == github.event.issue.user.id &&
+        (github.event.comment || github.event.changes.body)))
+    runs-on: ubuntu-latest
+    outputs:
+      priority: ${{ steps.review.outputs.priority }}
+    timeout-minutes: 3
+    concurrency:
+      group: triage-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/triage
+      - name: Review report
+        id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/triage/triage.py
+
+  alert:
+    needs: triage
+    # GITHUB_TOKEN labels don't start another run. Manual labels and tests
+    # skip triage, so this job must also run when its dependency was skipped.
+    if: >-
+      !cancelled() && github.repository == 'asmallrefuge/kern' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       needs.triage.outputs.priority != '' ||
+       (github.event.action == 'labeled' && github.event.issue.state == 'open' &&
+        !contains(github.event.issue.labels.*.name, 'duplicate') &&
+        (github.event.label.name == 'priority/P0' || github.event.label.name == 'priority/P1')))
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/triage
+      - name: Send urgent email or manual delivery test
+        env:
+          PRIORITY: ${{ needs.triage.outputs.priority || github.event.label.name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python3 -I .github/triage/alert.py
