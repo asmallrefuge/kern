@@ -47,12 +47,13 @@ def retryable(error, submitting):
     return isinstance(error, (TimeoutError, ConnectionError, smtplib.SMTPServerDisconnected))
 
 
-def send(env):
+def send(env, mail=None):
     missing = [key for key in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "ALERT_TO")
                if not env.get(key)]
     if missing:
         raise SystemExit("Missing Actions secrets: " + ", ".join(missing))
-    mail = message(env)
+    if mail is None:
+        mail = message(env)
     context = ssl.create_default_context()
     for attempt in range(len(RETRY_DELAYS) + 1):
         submitting = False
