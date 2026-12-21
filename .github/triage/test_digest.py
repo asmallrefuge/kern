@@ -11,7 +11,7 @@ SINCE = "2026-12-20T17:00:00Z"
 
 def report(number, *labels, new=False, state="open"):
     return dict(number=number, labels=[{"name": label} for label in labels],
-                title="private title", body="private body", state=state,
+                title="Shelf label off centre", body="private body", state=state,
                 created_at="2026-12-20T18:00:00Z" if new else "2026-12-16T17:00:00Z")
 
 
@@ -23,9 +23,18 @@ class DigestTests(unittest.TestCase):
                  report(3, new=True)]
         groups = digest.summary(items, SINCE)
         self.assertEqual([len(rows) for rows in groups.values()], [1, 1, 1])
-        self.assertIn("#3  enhancement", groups["New"][0])
+        self.assertIn("#3  Shelf label off centre\nenhancement", groups["New"][0])
+        for rows in groups.values():
+            self.assertIn("Shelf label off centre", rows[0])
         self.assertIn("needs triage", groups["Updated"][0])
         self.assertIn("issues/5", groups["Closed"][0])
+
+    def test_title_stays_on_one_line(self):
+        item = report(7, "bug")
+        item["title"] = "  Café 📚\r\n\u202e#8\u2028misaligned\x00 "
+        entry = digest.summary([item], SINCE)["Updated"][0]
+        self.assertEqual(entry.splitlines(), [
+            "#7  Café 📚 #8 misaligned", "bug", "https://github.com/asmallrefuge/kern/issues/7"])
 
     @patch("digest.get")
     def test_previous_success_and_first_run(self, get):
@@ -59,6 +68,8 @@ class DigestTests(unittest.TestCase):
         mail = send.call_args.args[1]
         self.assertEqual(mail["To"], "digest@example.org")
         self.assertIn("1 updated", mail["Subject"])
+        self.assertNotIn("Shelf label", mail["Subject"])
+        self.assertIn("#1  Shelf label off centre", mail.get_content())
         self.assertIn("pdf", mail.get_content())
         self.assertNotIn("private", mail.get_content())
 

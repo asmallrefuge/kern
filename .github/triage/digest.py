@@ -1,6 +1,7 @@
 """Daily summary of non-urgent Kern reports. Manual previews never advance the cutoff."""
 import json
 import os
+import re
 import subprocess
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
@@ -48,10 +49,13 @@ def summary(items, since):
         group = "New" if item["created_at"] >= since else "Updated"
         if item["state"] == "closed":
             group = "Closed"
-        # No reporter text, usernames or arbitrary links in outgoing mail.
+        # Keep user-supplied titles on one plain-text line, outside the headers.
+        title = re.sub(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", " ", item["title"])
+        title = " ".join(title.split()) or "Untitled issue"
         details = [label.split("/")[-1].replace("-", " ") for label in sorted(labels)]
         number = int(item["number"])
-        groups[group].append(f"#{number}  {' · '.join(details) or 'Unclassified'}\n"
+        groups[group].append(f"#{number}  {title}\n"
+                             f"{' · '.join(details) or 'Unclassified'}\n"
                              f"https://github.com/{REPO}/issues/{number}")
     return groups
 
