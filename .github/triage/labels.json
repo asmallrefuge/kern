@@ -18,7 +18,7 @@
   {"name":"area/library","color":"C4E2F7","description":"Library, shelves, search and book details"},
   {"name":"area/reader","color":"C4E2F7","description":"Reading, navigation, highlights and notes"},
   {"name":"area/audiobooks","color":"C4E2F7","description":"Audiobook playback and chapters"},
-  {"name":"area/tts","color":"C4E2F7","description":"Read aloud and voices"},
+  {"name":"area/tts","color":"C4E2F7","description":"Listening and voices"},
   {"name":"area/pdf","color":"C4E2F7","description":"PDF reading"},
   {"name":"area/comics","color":"C4E2F7","description":"Comic reading"},
   {"name":"area/sync","color":"C4E2F7","description":"Sync between devices"},

@@ -9,7 +9,7 @@ AREAS = {
     "Library and search": "area/library",
     "Reading and annotations": "area/reader",
     "Audiobooks": "area/audiobooks",
-    "Read aloud and voices": "area/tts",
+    "Listening and voices": "area/tts",
     "PDF": "area/pdf",
     "Comics": "area/comics",
     "Device sync": "area/sync",
