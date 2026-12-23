@@ -41,7 +41,7 @@ report a crash to the developer. That is an Android setting, not part of Kern.
 | Credentials for services you connect | The Android platform's encrypted secure storage |
 
 This data stays on the device unless you explicitly ask Kern to back it up or
-synchronise it, in which case it is written to **storage you own and have
+synchronize it, in which case it is written to **storage you own and have
 chosen**, never to the developer.
 
 ## Reading statistics
@@ -103,7 +103,7 @@ service that feature implies.
 | Book catalogs | The catalog you open: Project Gutenberg, Standard Ebooks and the others Kern lists, or one you add | When you browse or download from it. A catalog's password is sent only to that catalog |
 | Word definitions | Free Dictionary API | When you tap Define and the word is not in a dictionary pack on your device. Only that word is sent |
 | Speech voices, dictionary packs | Hugging Face, GitHub | When you choose to download an optional asset. Opening the voice list also fetches voices added to a set you already installed |
-| Online Listening voices | Your phone's speech service, usually Google's | Only if you choose a voice marked online. The text being read aloud is sent to it |
+| Online listening voices | Your phone's speech service, usually Google's | Only if you choose a voice marked online. The text being read aloud is sent to it |
 | Your highlights, notes and reading status | The service you linked | When you export, or automatically once linked, unless you switch that off |
 | Finding a site's address | Cloudflare's public DNS (1.1.1.1) | Only when your device cannot find the address of a site Kern is already contacting. Only that site's name is sent |
 
@@ -149,7 +149,7 @@ access separately from the provider's own account settings.
 If you choose to link them, Kern can send your highlights, notes and reading
 status to **Readwise, Notion, Obsidian, Anki, Hardcover** or **BookWyrm**.
 
-Each is off until you enable it, and authorised individually. Only the service
+Each is off until you enable it, and authorized individually. Only the service
 you linked receives anything, and only what that service is for:
 
 - **Readwise** and **Notion**: your highlights and notes, and the details of
