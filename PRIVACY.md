@@ -102,7 +102,7 @@ service that feature implies.
 | Author profiles | Open Library | When you import a book by an author Kern has no profile for |
 | Book catalogs | The catalog you open: Project Gutenberg, Standard Ebooks and the others Kern lists, or one you add | When you browse or download from it. A catalog's password is sent only to that catalog |
 | Word definitions | Free Dictionary API | When you tap Define and the word is not in a dictionary pack on your device. Only that word is sent |
-| Speech voices, dictionary packs | Hugging Face, GitHub | When you choose to download an optional asset. Opening the voice list also fetches voices added to a set you already installed |
+| Speech voices, dictionary packs, guided view | Hugging Face, GitHub | When you choose to download an optional asset. Opening the voice list also fetches voices added to a set you already installed |
 | Online listening voices | Your phone's speech service, usually Google's | Only if you choose a voice marked online. The text being read aloud is sent to it |
 | Your highlights, notes and reading status | The service you linked | When you export, or automatically once linked, unless you switch that off |
 | Finding a site's address | Cloudflare's public DNS (1.1.1.1) | Only when your device cannot find the address of a site Kern is already contacting. Only that site's name is sent |
