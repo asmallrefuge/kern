@@ -1,4 +1,4 @@
-"""Daily summary of non-urgent Kern reports. Manual previews never advance the cutoff."""
+"""Daily summary of Kern reports. Manual previews never advance the cutoff."""
 import json
 import os
 import re
@@ -37,16 +37,17 @@ def reports(since):
 
 
 def summary(items, since):
-    groups = {"New": [], "Updated": [], "Closed": []}
+    groups = {"Urgent": [], "New": [], "Updated": [], "Closed": []}
     seen = set()
     for item in items:
         if "pull_request" in item or item["number"] in seen:
             continue
         seen.add(item["number"])
         labels = {label["name"] for label in item["labels"]} & LABELS
-        if labels & {"priority/P0", "priority/P1"}:
-            continue
         group = "New" if item["created_at"] >= since else "Updated"
+        # The instant alert covers a new urgent report, not replies or reopening.
+        if labels & {"priority/P0", "priority/P1"}:
+            group = "Urgent"
         if item["state"] == "closed":
             group = "Closed"
         # Keep user-supplied titles on one plain-text line, outside the headers.
@@ -66,7 +67,7 @@ def main():
     groups = summary(reports(since), since)
     count = sum(map(len, groups.values()))
     if not count and not preview:
-        print("No non-urgent issue activity. Skipping email.")
+        print("No issue activity. Skipping email.")
         return
 
     mail = EmailMessage()
@@ -76,7 +77,7 @@ def main():
     mail["Message-ID"] = make_msgid()
     totals = ", ".join(f"{len(rows)} {name.lower()}" for name, rows in groups.items())
     mail["Subject"] = ("[Preview] " if preview else "") + f"Kern daily digest — {totals}"
-    sections = [f"Non-urgent reports since {since.replace('T', ' ').replace('Z', ' UTC')}"]
+    sections = [f"Activity since {since.replace('T', ' ').replace('Z', ' UTC')}"]
     for name, rows in groups.items():
         if rows:
             sections.append(f"{name} ({len(rows)})\n" + "\n\n".join(rows))

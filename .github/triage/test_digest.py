@@ -17,12 +17,15 @@ def report(number, *labels, new=False, state="open"):
 
 class DigestTests(unittest.TestCase):
     def test_groups_and_exclusions(self):
-        items = [report(1, "priority/P1"), report(2, "priority/P0"),
+        items = [report(1, "priority/P1"), report(2, "priority/P0", new=True),
                  report(3, "enhancement", new=True), report(4, "priority/P2", "status/needs-triage"),
-                 report(5, "priority/P3", state="closed"), dict(pull_request={}),
+                 report(5, "priority/P0", state="closed"), dict(pull_request={}),
                  report(3, new=True)]
         groups = digest.summary(items, SINCE)
-        self.assertEqual([len(rows) for rows in groups.values()], [1, 1, 1])
+        self.assertEqual({name: len(rows) for name, rows in groups.items()},
+                         {"Urgent": 2, "New": 1, "Updated": 1, "Closed": 1})
+        self.assertEqual(next(iter(groups)), "Urgent")
+        self.assertIn("P1", groups["Urgent"][0])
         self.assertIn("#3  Shelf label off centre\nenhancement", groups["New"][0])
         for rows in groups.values():
             self.assertIn("Shelf label off centre", rows[0])
